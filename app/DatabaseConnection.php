@@ -5,6 +5,14 @@ class DatabaseConnection{
     //agar ? daala h toh null store krne dega qki staring m toh null store kremge
     //isko bolte h null colapase
     private AppConfig $config;
+    private static ?self $conn =null;
+
+    public static function getInstance(){
+        if(self::$conn === null){
+            self::$conn = new self();
+        }
+        return self::$conn;
+    }
 
     public function __construct( ){
         $this->config = AppConfig::getInstance();
