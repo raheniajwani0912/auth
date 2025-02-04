@@ -1,3 +1,6 @@
+<?php
+require_once('../app/init.inc.php');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,26 +23,32 @@
                     Register now and embark on your digital journey
                 </p>
                 <!-- FORM STARTS -->
-                <form action="" class="mt-3">
+                <form action="./routes.php" class="mt-3" method="POST">
                     <div class="input-container d-flex flex-column">
                         <label for="username" class="input-label">Username</label>
-                        <input type="text" name="username" id="username" class="input-field" placeholder="Enter your username">
-                        <!-- <span class="error-message" id="usernameError">inavlid username</span> -->
+                        <input type="text" name="username" id="username" class="input-field" placeholder="Enter your username" value="<?= old('username'); ?>">
+                        <?php if($errors->has('username')):?>
+                        <span class="error-message" id="usernameError"><?= $errors->first('username'); ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="input-container d-flex flex-column">
                         <label for="email" class="input-label">Email</label>
-                        <input type="text" name="email" id="email" class="input-field" placeholder="Enter your email">
-                        <!-- <span class="error-message" id="emailError">inavlid email</span> -->
+                        <input type="text" name="email" id="email" class="input-field" placeholder="Enter your email" value="<?= old('email'); ?>">
+                        <?php if($errors->has('email')):?>
+                        <span class="error-message" id="emailError"><?= $errors->first('email'); ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="input-container d-flex flex-column">
                         <label for="password" class="input-label">Password</label>
-                        <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password">
-                        <!-- <span class="error-message" id="passwordError">inavlid password</span> -->
+                        <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password" value="<?= old('password'); ?>">
+                        <?php if($errors->has('password')):?>
+                        <span class="error-message" id="passwordError"><?= $errors->first('password'); ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="input-container d-flex flex-space-between">
                         <p>By continuing, you agree to the <span class="text-primary">Terms & Conditions</span>.</p>
                     </div>
-                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="submit" class="btn btn-primary" name="register" value="register">Register</button>
                 </form>
                 <!-- FORM ENDS -->
                 <p class="create-account">Don't have an account? <a href="#" class="text-primary">Create account</a></p>
@@ -60,3 +69,6 @@
     </div>
 </body>
 </html>
+<?php
+performCleanUp();
+?>

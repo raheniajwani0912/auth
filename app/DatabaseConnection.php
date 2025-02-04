@@ -11,7 +11,7 @@ class DatabaseConnection{
         if(self::$conn === null){
             self::$conn = new self();
         }
-        return self::$conn;
+        return self::$conn; 
     }
 
     public function __construct( ){
