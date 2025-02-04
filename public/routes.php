@@ -8,6 +8,14 @@ try{
             $authController = new AuthController($validator,$queryBuilder);
             $authController->register($_POST);
         }
+        else if(isset($_POST['login'])){
+            $authController = new AuthController($validator,$queryBuilder);
+            $authController->login($_POST);
+        }
+        else if(isset($_POST['logout'])){
+            $authController = new AuthController($validator,$queryBuilder);
+            $authController->logout();
+        }
     }
 }catch(Exception $ex){
     Handler :: handle($ex);

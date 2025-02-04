@@ -9,6 +9,7 @@ require_once("../app/DatabaseConnection.php");
 require_once("../app/QueryBuilder.class.php");
 require_once("../app/ErrorBag.class.php");
 require_once("../app/Validator.class.php");
+require_once("../app/Models/Auth.class.php");
 require_once("../app/Models/User.class.php");
 require_once("../app/Controllers/AuthController.class.php");
 

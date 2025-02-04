@@ -28,4 +28,22 @@ class User{
         return $query->table('users')
                      ->insert($data);
     }
+
+    public static function findByEmail(QueryBuilder $query,string $email): array | bool {
+        return $query->table('users')
+                     ->where('email','=',$email)
+                     ->first();
+    }
+
+    public static function findByUsername(QueryBuilder $query, string $username) : array | bool {
+        return $query->table('users')
+                     ->where('username','=',$username)
+                     ->first();
+    }
+
+    public static function find(QueryBuilder $query, string $id) : array | bool {
+        return $query->table('users')
+                     ->where('id','=',$id)
+                     ->first();
+    }
 }

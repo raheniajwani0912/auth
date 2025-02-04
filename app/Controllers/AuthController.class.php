@@ -48,4 +48,20 @@ class AuthController {
         }
         redirectBack();
     }
+
+    public function login(array $data){
+        //validation pending!!
+        $userData = User:: findByUsername($this->query,$data['username']);
+        if($userData && Hash:: verify($data['password'],$userData['password'])){
+            Auth:: setLoggedInUser(only($userData,['username','email']));
+            redirect('secured-page.php');
+            return;
+        }
+        redirectBack();
+    }
+
+    public function logout() :void{
+        Auth::logout();
+        redirect('login.php');
+    }
 }
