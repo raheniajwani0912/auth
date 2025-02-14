@@ -28,8 +28,9 @@ class QueryBuilder{
         $this->sqlStatement = "UPDATE {$this->table} SET $setClause" .$this->bindWhereClause();
 
         $this->stmt = $this->pdo->prepare($this->sqlStatement);
-
-        return $this->stmt->execute($this->bindings);
+        $res = $this->stmt->execute($this->bindings);
+        $this->reset();
+        return $res;
     }
 
     public function delete() : bool{
@@ -103,7 +104,7 @@ class QueryBuilder{
     }
 
     protected function reset(){
-        $this->sqlStatement = "null";
+        $this->sqlStatement = null;
         $this->bindings = [];
         $this->stmt = null;
         $this->whereConditions = [];

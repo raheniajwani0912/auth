@@ -78,11 +78,23 @@ class AuthController {
         }
     
         Auth::setLoggedInUser(only($userData, ['username', 'email']));
+        if(isset($data['rememberme'])){
+            self::rememberMe($userData['id']);
+        }
         redirect('secured-page.php');
+        return;
+    }
+
+    public function rememberMe(int $userId){
+        $tokenData = Token::createRememberMeToken($this->query,$userId);
+        if($tokenData){
+            setcookie("remember",$tokenData['token'],time()+1800);
+        }
     }
 
     public function logout() :void{
         Auth::logout();
+        setcookie("remember", '', time()-1800);
         redirect('login.php');
     }
 }

@@ -37,3 +37,11 @@ function old(string $key):string{
     }
     return '';
 }
+
+function now(){
+    return date('Y-m-d H:i:s');
+}
+
+function getCurrentTimeInMillis(): int {
+    return round(microtime(true)*1000);
+}

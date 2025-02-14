@@ -1,5 +1,18 @@
 <?php
 require_once('../app/init.inc.php');
+
+if(isset($_COOKIE['remember'])){
+    $token = $_COOKIE['remember'];
+    $tokenObj = Token::isValid($queryBuilder,$token);
+
+    if($tokenObj){
+        $userObj = User::find($queryBuilder,$tokenObj['user_id']);
+        Auth::setLoggedInUser(only($userObj,['id','username','email']));
+    }    
+}
+if(Auth::check()){
+    redirect('secured-page.php');
+}
 ?>
 
 <!DOCTYPE html>
