@@ -49,15 +49,36 @@ class AuthController {
         redirectBack();
     }
 
-    public function login(array $data){
-        //validation pending!!
-        $userData = User:: findByUsername($this->query,$data['username']);
-        if($userData && Hash:: verify($data['password'],$userData['password'])){
-            Auth:: setLoggedInUser(only($userData,['username','email']));
-            redirect('secured-page.php');
+    public function login(array $data) {
+        $_SESSION['error'] = []; 
+        $_SESSION['data'] = $data;
+        if (empty($data['username'])) {
+            $_SESSION['error']['username'] = 'Username is required!';
+        }
+        if (empty($data['password'])) {
+            $_SESSION['error']['password'] = 'Password is required!';
+        }
+    
+        if (!empty($_SESSION['error'])) {
+            redirectBack();
             return;
         }
-        redirectBack();
+    
+        $userData = User::findByUsername($this->query, $data['username']);
+        if (!$userData) {
+            $_SESSION['error']['username'] = 'Invalid username!';
+            redirectBack();
+            return;
+        }
+    
+        if (!Hash::verify($data['password'], $userData['password'])) {
+            $_SESSION['error']['password'] = 'Invalid password!';
+            redirectBack();
+            return;
+        }
+    
+        Auth::setLoggedInUser(only($userData, ['username', 'email']));
+        redirect('secured-page.php');
     }
 
     public function logout() :void{

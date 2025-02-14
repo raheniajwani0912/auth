@@ -1,3 +1,7 @@
+<?php
+require_once('../app/init.inc.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,13 +38,17 @@
                 <form action="./routes.php" method="POST" class="mt-3">
                     <div class="input-container d-flex flex-column">
                         <label for="username" class="input-label">Username</label>
-                        <input type="text" name="username" id="username" class="input-field" placeholder="Enter your username">
-                        <!-- <span class="error-message" id="usernameError">inavlid username</span> -->
+                        <input type="text" name="username" id="username" class="input-field" placeholder="Enter your username" value="<?= old('username'); ?>">
+                        <?php if(isset($_SESSION['error']['username'])):?>
+                        <span class="error-message" id="usernameError"><?= $_SESSION['error']['username']; ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="input-container d-flex flex-column">
-                        <label for="password" class="input-label">Password</label>
-                        <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password">
-                        <!-- <span class="error-message" id="passwordError">inavlid password</span> -->
+                    <label for="password" class="input-label">Password</label>
+                        <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password" value="<?= old('password'); ?>">
+                        <?php if(isset($_SESSION['error']['password'])):?>
+                        <span class="error-message" id="passwordError"><?= $_SESSION['error']['password']; ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="input-container d-flex flex-space-between">
                         <div class="d-flex items-center">

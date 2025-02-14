@@ -58,7 +58,6 @@ class Validator{
         return filter_var($value , FILTER_VALIDATE_EMAIL);
     } 
 
-
     private function unique(string $field, mixed $value , mixed $satisfier) : bool{
         $queryBuilder = new QueryBuilder(DatabaseConnection::getInstance()->getPdo());
         $tableName = explode(".",$satisfier)[0];

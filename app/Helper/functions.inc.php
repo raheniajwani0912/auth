@@ -35,7 +35,5 @@ function old(string $key):string{
     if(isset($_SESSION['data']) &&  $_SESSION['data'][$key]){
         return $_SESSION['data'][$key];
     }
-
     return '';
-
 }
