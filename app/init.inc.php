@@ -6,6 +6,7 @@ require_once("../app/Helper/functions.inc.php");
 
 require_once("../app/Config/AppConfig.class.php");
 require_once("../app/Hash.class.php");
+require_once("../app/Mail.class.php");
 require_once("../app/Handler.class.php");
 require_once("../app/DatabaseConnection.php");
 require_once("../app/QueryBuilder.class.php");

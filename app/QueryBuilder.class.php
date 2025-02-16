@@ -36,7 +36,10 @@ class QueryBuilder{
     public function delete() : bool{
         $this->sqlStatement = "DELETE FROM {$this->table}" .$this->bindWhereClause();
         $this->stmt = $this->pdo->prepare($this->sqlStatement);
-        return $this->stmt->execute($this->bindings);
+        $res = $this->stmt->execute($this->bindings);
+        $this->reset();
+        return $res;
+
     }
 
     public function insert(array $data) : bool{

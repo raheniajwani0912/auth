@@ -97,4 +97,70 @@ class AuthController {
         setcookie("remember", '', time()-1800);
         redirect('login.php');
     }
+
+    public function forgotPassword(string $email) {
+        //Validation Homework!!!
+        $userObj = User::findByEmail($this->query, $email);
+        if($userObj) {
+          $mail = Mail::getMailer();
+          $tokenObj = Token::createForgotPasswordToken($this->query, $userObj['id']);
+          $url = env('APP_URL');
+          $url = $url . "/reset-password.php?t={$tokenObj['token']}";
+          $mail->addAddress($userObj['email'], $userObj['username']);
+          $mail->Subject = "Auth - Reset Password!";
+          $mail->Body = <<<MAIL
+          <p?> Use the below link to reset your password. The link is only valid for next 10 Minutes!</p>
+          <p><a href="$url" target="_blank">Reset Password!</a></p>
+          MAIL;
+  
+          if($mail->send()) {
+            $status['status'] = "success";
+            $status['message'] = "Reset Password steps has been sent to your registered email!";
+            $_SESSION['flash'] = $status;
+            redirectBack();
+            die();
+          } else {
+            $status['status'] = "error";
+            $status['message'] = "Some issue with our mail server, please try again later!";
+            $_SESSION['flash'] = $status;
+            redirectBack();
+            die();
+          }
+        } else {
+            $status['status'] = "success";
+            $status['message'] = "Reset Password steps has been sent to your registered email!";
+            $_SESSION['flash'] = $status;
+            redirectBack();
+        }
+      }
+  
+      public function resetPassword(array $data) {
+        //Validation howework
+        $userId = $data['userId'];
+        $token = $data['token'];
+        $newPassword = $data['newpassword'];
+        $confirmPassword = $data['confirmpassword'];
+  
+        $tokenObj = Token::isValid($this->query, $token);
+  
+        if(!$tokenObj) {
+          $status['status'] = "error";
+            $status['message'] = "Your link has been expired! Please re-generate the Link!";
+            $_SESSION['flash'] = $status;
+            redirect('forgot-password.php');
+            die();
+        }
+        if($tokenObj['user_id'] != $userId) {
+          $status['status'] = "error";
+          $status['message'] = "Something went wrong! Please contact Admin!";
+          $_SESSION['flash'] = $status;
+          redirectBack();
+          die();
+        }
+  
+        User::update($this->query, $userId, ['password' => $newPassword]);
+        Token::deleteToken($this->query, $token);
+        redirect('login.php');
+      }
+  
 }

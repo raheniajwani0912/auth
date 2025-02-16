@@ -15,6 +15,12 @@ try{
         else if(isset($_POST['logout'])){
             $authController = new AuthController($validator,$queryBuilder);
             $authController->logout();
+        }else if(isset($_POST['forgot_password'])) {
+            $authController = new AuthController($validator, $queryBuilder);
+            $authController->forgotPassword($_POST['email']);
+        } else if(isset($_POST['reset_password'])) {
+            $authController = new AuthController($validator, $queryBuilder);
+            $authController->resetPassword($_POST);
         }
     }
 }catch(Exception $ex){

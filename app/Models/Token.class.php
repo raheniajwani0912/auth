@@ -70,4 +70,11 @@ class Token {
                      ->where('expires_at', '>', $currentDateTime)
                      ->first();
     }
+
+    public static function deleteToken(QueryBuilder $query, string $token) {
+        $query->table(self::$table)
+              ->where('token','=',$token)
+              ->delete();
+    }
+
 }

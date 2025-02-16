@@ -68,7 +68,7 @@ if(Auth::check()){
                             <input type="checkbox" name="rememberme" id="rememberme" class="checkbox">
                             <p class="rememberme-text">Remember me</p>
                         </div>
-                        <p class="forgot-password"><a href="#">Forgot Password?</a></p>
+                        <p class="forgot-password"><a href="forgot-password.php">Forgot Password?</a></p>
                     </div>
                     <button type="submit" name="login" class="btn btn-primary">Login</button>
                 </form>

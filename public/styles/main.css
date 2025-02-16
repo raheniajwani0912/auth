@@ -153,3 +153,21 @@ header {
 .security-image {
     height: 85vh;
 }
+
+.alert {
+    display: block;
+    width: 100%;
+    border-radius: 5px;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+.alert-success {
+    background-color: lightgreen;
+    color: darkgreen;
+}
+
+.alert-danger {
+    background-color: lightpink;
+    color: red;
+}

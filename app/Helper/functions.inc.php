@@ -29,6 +29,7 @@ function only($array, $keys){
 function performCleanUp(){
     unset($_SESSION['data']);
     unset($_SESSION['validator']);
+    unset($_SESSION['flash']);
 }
 
 function old(string $key):string{
